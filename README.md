@@ -111,6 +111,7 @@ If you change the port in Settings ▸ Agent, change it here too.
 | `set_shuffle` | Shuffle on or off | acts |
 | `set_repeat` | Set repeat | acts |
 | `make_playlist` | Make a playlist | acts |
+| `make_smart_playlist` | Make a smart playlist | acts |
 | `add_to_playlist` | Add to a playlist | acts |
 
 Lists come in pages, because a library can run to 100,000 tracks. A page of tracks is grouped by album.

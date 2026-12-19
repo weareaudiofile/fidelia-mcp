@@ -1,8 +1,8 @@
 {
-  "_about": "Fidelia's tool definitions, as Fidelia 2.13.7's own MCP server lists them. Read only by glama/stand-in.js for Glama's build check.",
+  "_about": "Fidelia's tool definitions, as Fidelia 2.14.5's own MCP server lists them. Read only by glama/stand-in.js for Glama's build check.",
   "server": {
     "name": "fidelia",
-    "version": "2.13.7"
+    "version": "2.14.5"
   },
   "instructions": "Fidelia is the person's music player and the library of music they own: their files, their Music app library, any servers they added, and the internet radio stations they keep (stations lists them; play takes a station by name or station_id). You can read all of it, play from it, queue, shuffle, pause and skip, set the volume, say what is playing, and make playlists or add to them. Nothing you do changes or removes a file. Every list comes in pages (limit, offset; next_offset until the end): libraries run to 100,000 tracks, so ask for what you need. A page of tracks is grouped by album (by_album): each album's id, title, artist and whatever all its tracks share (year, genre, composer, date added, disc, format) once, then its tracks with what is their own. search reads plain words as the person said them (\"irish trad\", \"the album I got yesterday\", \"something by Planxty\", \"composer Anonymous\", \"music from 2026\") and reports how it read them. Tags often say less than the person means — \"Folk\" where they mean Irish traditional music — so when search finds too little, read genres, artists_in_genre or composers and use what you know about the music to choose (when a piece was written is the composer's, not the recording's year), then play by album_id, artist or track_ids. Ids are opaque: pass back what a reply gave you.",
   "tools": [
@@ -549,7 +549,7 @@
         "readOnlyHint": true,
         "title": "List playlists"
       },
-      "description": "The library's playlists with their track counts, and whether each can take tracks (the person's own lists can; smart lists, folders and a server's lists cannot).",
+      "description": "The library's playlists with their track counts, and whether each can take tracks (the person's own lists can; smart lists, folders and a server's lists cannot). Fidelia's own smart playlists say smart: they hold what their rules match, kept current as the library changes.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -659,6 +659,114 @@
       },
       "name": "make_playlist",
       "title": "Make a playlist"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Make a smart playlist"
+      },
+      "description": "Make a smart playlist in Fidelia: it holds whatever matches its rules (all of them, or any), and keeps itself current as music arrives, tags change or ratings move, the way Music's do. Nothing is added to it by hand. Answers how many tracks match now.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "match": {
+            "description": "Whether a track must meet all the rules, or any one. Default all.",
+            "enum": [
+              "all",
+              "any"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "The playlist's name.",
+            "type": "string"
+          },
+          "rules": {
+            "description": "The rules.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "comparison": {
+                  "description": "How: contains, does_not_contain, is, is_not, begins_with, ends_with (text); is, is_not, is_greater_than, is_less_than, is_in_the_range (year, rating, sample_rate, bit_depth); is, is_not (format, source); is_in_the_last, is_not_in_the_last, is_before, is_after (date_added).",
+                  "enum": [
+                    "contains",
+                    "does_not_contain",
+                    "is",
+                    "is_not",
+                    "begins_with",
+                    "ends_with",
+                    "is_greater_than",
+                    "is_less_than",
+                    "is_in_the_range",
+                    "is_in_the_last",
+                    "is_not_in_the_last",
+                    "is_before",
+                    "is_after"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "description": "How many periods, for is_in_the_last / is_not_in_the_last.",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "field": {
+                  "description": "What the rule looks at.",
+                  "enum": [
+                    "title",
+                    "artist",
+                    "album_artist",
+                    "composer",
+                    "album",
+                    "genre",
+                    "year",
+                    "rating",
+                    "sample_rate",
+                    "bit_depth",
+                    "format",
+                    "date_added",
+                    "source"
+                  ],
+                  "type": "string"
+                },
+                "period": {
+                  "description": "For is_in_the_last / is_not_in_the_last.",
+                  "enum": [
+                    "days",
+                    "weeks",
+                    "months"
+                  ],
+                  "type": "string"
+                },
+                "to": {
+                  "description": "The high end for is_in_the_range.",
+                  "type": "number"
+                },
+                "value": {
+                  "description": "Text for a text field; a number for year, rating (stars 0-5, 0 = unrated), sample_rate (kHz: 44.1, 96) or bit_depth; a format as formats are named (FLAC, ALAC, MP3); library, music or server for source; a day (2026-01-31) for is_before / is_after."
+                }
+              },
+              "required": [
+                "field",
+                "comparison"
+              ],
+              "type": "object"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "rules"
+        ],
+        "type": "object"
+      },
+      "name": "make_smart_playlist",
+      "title": "Make a smart playlist"
     },
     {
       "annotations": {
