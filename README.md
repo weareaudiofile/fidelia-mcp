@@ -2,7 +2,7 @@
 
 <img src="assets/fidelia-icon-512.png" width="96" height="96" alt="Fidelia">
 
-Play and explore the music you own in [Fidelia](https://audiofile.engineering/fidelia), an audiophile music player for Mac, from Claude, Codex or any MCP app.
+An MCP server for your own local music library on a Mac. Claude, Codex or any other MCP app can search it and play it through [Fidelia](https://audiofile.engineering/fidelia), an audiophile music player: your FLAC, Apple Lossless, DSD, WAV, MP3 and AAC files, your Music library, and your Lyrion or UPnP/DLNA servers.
 
 Ask for music the way you'd ask a friend who knows your records: "play some irish trad", "put on that album I got yesterday", "something by Planxty". Fidelia finds it in the music you own (your files, your Music library and any servers you've added) and plays it: a record in track order, a genre or an artist shuffled. When the tags say less than you mean, "Folk" where you mean Irish traditional music, your AI app reads your genres, artists and composers and uses what it knows about the music to choose.
 
